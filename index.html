@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Guess Game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<input type="text" id="name" placeholder="Name:">
+<br><br>
+<p id="showname"></p>
+
+<input type="number" id="guess" min="1" max="5" placeholder="Enter number between 1-5" required>
+<br><br>
+
+<button onclick="checkForm()">Click</button>
+
+<p id="id"></p>
+<p id="timer"></p>
+
+<script>
+var sec=0;
+
+setInterval(function(){
+sec=sec+1;
+document.getElementById("timer").textContent="You stayed for "+sec+" seconds";
+},3000);
+
+function checkForm(){
+var ok=true;
+var name=document.getElementById("name").value;
+var guess=document.getElementById("guess").value;
+
+if(name==""){
+ok=false;
+document.getElementById("showname").textContent="Enter name";
+}
+else{
+document.getElementById("showname").textContent="nice name";
+}
+
+if(ok==true){
+document.getElementById("id").textContent="Your number is "+guess;
+}
+}
+</script>
+
+</body>
+</html>
